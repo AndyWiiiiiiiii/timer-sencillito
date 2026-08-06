@@ -2,7 +2,7 @@
 
 SevSeg sevseg; 
 
-// Pines de los Botones y Buzzer (¡No cambiaron!)
+// Pines de los Botones y Buzzer 
 #define BTN_AJUSTE 4
 #define BTN_PLAY_STOP 5
 #define BTN_APAGAR 6
@@ -30,7 +30,7 @@ void setup() {
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(PIN_BUZZER, LOW);
 
-  // --- CONFIGURACIÓN DEL DISPLAY 5641AS ---
+  // configuracion del display
   byte numDigits = 4;
   
   // Mapeo digital de los pines A0-A3 para evitar conflictos en el procesador
@@ -53,7 +53,7 @@ void loop() {
   // Mantener el display encendido constantemente
   sevseg.refreshDisplay(); 
 
-  // --- ESCUCHA DE BOTONES ---
+  // funciones de los botones
 
   // 1. Botón Ajuste: Suma de a 1 minuto por pulsación
   if (digitalRead(BTN_AJUSTE) == LOW && !timerCorriendo && !alarmaActiva) {
@@ -75,7 +75,7 @@ void loop() {
     }
   }
 
-  // 3. Botón Apagar: Detiene el ruido y regresa a 00:00
+  // 3. Botón Apagar: Detiene el ruido y regresa a ceros
   if (digitalRead(BTN_APAGAR) == LOW && alarmaActiva) {
     alarmaActiva = false;
     noTone(PIN_BUZZER);
@@ -86,7 +86,7 @@ void loop() {
     }
   }
 
-  // --- LÓGICA DEL CRONÓMETRO ---
+  // como funciona ozi ozi
   if (timerCorriendo) {
     if (millis() - ultimoMilisegundo >= 1000) {
       ultimoMilisegundo = millis();
@@ -104,16 +104,16 @@ void loop() {
     mostrarPunto = true; // Punto fijo si estás configurando
   }
 
-  // --- PINTAR LOS DATOS EN PANTALLA ---
+  // Para que se vean los datos en la pantallita
   if (alarmaActiva) {
-    // Si se acabó el tiempo, el display parpadea completo en 0000
+    // Si se acabó el tiempo, el display parpadea y se muere nah mentira se queda en ceros 
     if ((millis() / 300) % 2 == 0) {
       sevseg.setNumber(0, -1); 
     } else {
       sevseg.blank(); 
     }
     
-    // El buzzer pita de forma intermitente (Beep... Beep...)
+    // El buzzer pita así de ke BEEP BEEP hasta lo apagues de un chingazo
     if (millis() - ultimoParpadeoBuzzer >= 250) {
       ultimoParpadeoBuzzer = millis();
       estadoBuzzer = !estadoBuzzer;
@@ -129,7 +129,7 @@ void loop() {
     int segMostrar = tiempoRestanteSegundos % 60;
     int tiempoTotal = (minMostrar * 100) + segMostrar;
     
-    // Muestra el número y sitúa el punto decimal en medio (MM.SS)
+    // Muestra el número y sitúa el punto decimal en medio para que puedas diferenciar minutos de segundos ozi ozi
     sevseg.setNumber(tiempoTotal, mostrarPunto ? 2 : -1);
   }
 }
